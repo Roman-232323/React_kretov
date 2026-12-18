@@ -5,4 +5,8 @@ export const products = [
   { id: 4, title: 'Клавиатура механическая', category: 'Периферия', price: 5490, stock: 7 },
   { id: 5, title: 'SSD 1 ТБ NVMe', category: 'Комплектующие', price: 8990, stock: 2 },
   { id: 6, title: 'Веб-камера Full HD', category: 'Периферия', price: 3190, stock: 11 },
+  { id: 7, title: 'Наушники беспроводные Sony', category: 'Аудио', price: 9990, stock: 6 },
+  { id: 8, title: 'Оперативная память 16 ГБ DDR4', category: 'Комплектующие', price: 4290, stock: 9 },
+  { id: 9, title: 'Колонки стерео 2.0', category: 'Аудио', price: 2490, stock: 0 },
+  { id: 10, title: 'Ноутбук Lenovo IdeaPad 3', category: 'Ноутбуки', price: 54990, stock: 3 },
 ]
