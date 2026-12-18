@@ -56,3 +56,18 @@ button:disabled {
   background: #8c959f;
   cursor: not-allowed;
 }
+.card-old-price {
+  font-size: 15px;
+  font-weight: normal;
+  color: #656d76;
+}
+.card-discount {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+  background: #cf222e;
+  border-radius: 4px;
+  vertical-align: middle;
+}
