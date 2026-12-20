@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Filters from './components/Filters.jsx'
 import ProductList from './components/ProductList.jsx'
@@ -39,6 +39,10 @@ function App() {
     (sum, line) => sum + line.product.price * line.quantity,
     0,
   )
+
+  useEffect(() => {
+    document.title = cartCount > 0 ? `(${cartCount}) ТехноМаркет` : 'ТехноМаркет'
+  }, [cartCount])
 
   function updateFilter(name, value) {
     setFilters((prev) => ({ ...prev, [name]: value }))
