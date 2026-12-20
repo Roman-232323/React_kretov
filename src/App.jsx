@@ -6,7 +6,7 @@ import ProductDetails from './components/ProductDetails.jsx'
 import Cart from './components/Cart.jsx'
 import CheckoutForm from './components/CheckoutForm.jsx'
 import Footer from './components/Footer.jsx'
-import { fetchProducts } from './api.js'
+import { createOrder, fetchProducts } from './api.js'
 import { filterProducts, sortProducts } from './utils/catalog.js'
 import { loadCart, saveCart } from './utils/cartStorage.js'
 import { formatPrice } from './utils/format.js'
@@ -30,6 +30,8 @@ function App() {
   const [filters, setFilters] = useState(initialFilters)
   const [selectedId, setSelectedId] = useState(null)
   const [isCheckout, setIsCheckout] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
   const [lastOrder, setLastOrder] = useState(null)
 
   useEffect(() => {
@@ -144,24 +146,31 @@ function App() {
     setIsCheckout(false)
   }
 
-  function placeOrder(customer) {
+  async function placeOrder(customer) {
+    setIsSubmitting(true)
+    setSubmitError(null)
     const discount = calculateDiscount(cartTotal, customer.promo)
-    const order = {
-      number: Date.now() % 100000,
-      customer,
-      items: cartLines.map((line) => ({
-        productId: line.productId,
-        title: line.product.title,
-        price: line.product.price,
-        quantity: line.quantity,
-      })),
-      discount,
-      total: cartTotal - discount,
+    try {
+      const order = await createOrder({
+        customer,
+        items: cartLines.map((line) => ({
+          productId: line.productId,
+          title: line.product.title,
+          price: line.product.price,
+          quantity: line.quantity,
+        })),
+        discount,
+        total: cartTotal - discount,
+        createdAt: new Date().toISOString(),
+      })
+      setLastOrder(order)
+      setCartItems([])
+      setIsCheckout(false)
+    } catch (error) {
+      setSubmitError(error.message)
+    } finally {
+      setIsSubmitting(false)
     }
-    console.log('Новый заказ:', order)
-    setLastOrder(order)
-    setCartItems([])
-    setIsCheckout(false)
   }
 
   return (
@@ -216,13 +225,15 @@ function App() {
         <aside>
           {lastOrder && (
             <p className="success">
-              Спасибо, {lastOrder.customer.name}! Заказ №{lastOrder.number} на{' '}
+              Спасибо, {lastOrder.customer.name}! Заказ №{lastOrder.id} на{' '}
               {formatPrice(lastOrder.total)} оформлен.
             </p>
           )}
           {isCheckout && cartLines.length > 0 ? (
             <CheckoutForm
               total={cartTotal}
+              isSubmitting={isSubmitting}
+              submitError={submitError}
               onSubmit={placeOrder}
               onCancel={() => setIsCheckout(false)}
             />
