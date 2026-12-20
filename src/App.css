@@ -240,3 +240,12 @@ textarea {
   color: #1a7f37;
   font-weight: bold;
 }
+.load-error {
+  padding: 16px;
+  background: #ffebe9;
+  border: 1px solid #cf222e;
+  border-radius: 8px;
+}
+.load-error p {
+  margin-top: 0;
+}
