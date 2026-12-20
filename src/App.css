@@ -225,3 +225,8 @@ textarea {
   padding: 2px 4px;
   text-align: center;
 }
+.results-count {
+  margin: 0 0 12px;
+  color: #656d76;
+  font-size: 14px;
+}
