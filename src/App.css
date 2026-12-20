@@ -169,3 +169,23 @@ button.link {
 .empty {
   color: #656d76;
 }
+input,
+select,
+textarea {
+  padding: 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters input[type='search'] {
+  flex: 1 1 200px;
+}
