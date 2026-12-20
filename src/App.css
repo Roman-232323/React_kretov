@@ -230,3 +230,8 @@ textarea {
   color: #656d76;
   font-size: 14px;
 }
+.delivery-hint {
+  margin: -8px 0 16px;
+  color: #1a7f37;
+  font-size: 14px;
+}
