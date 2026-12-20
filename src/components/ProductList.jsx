@@ -1,6 +1,6 @@
 import ProductCard from './ProductCard.jsx'
 
-function ProductList({ products, cartItems, onAdd, onResetFilters }) {
+function ProductList({ products, cartItems, onAdd, onSelect, onResetFilters }) {
   if (products.length === 0) {
     return (
       <div className="empty">
@@ -22,6 +22,7 @@ function ProductList({ products, cartItems, onAdd, onResetFilters }) {
             product={product}
             inCart={item ? item.quantity : 0}
             onAdd={onAdd}
+            onSelect={onSelect}
           />
         )
       })}

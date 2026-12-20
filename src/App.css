@@ -249,3 +249,30 @@ textarea {
 .load-error p {
   margin-top: 0;
 }
+.title-link {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.title-link:hover {
+  color: #1f6feb;
+  text-decoration: underline;
+}
+.details {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: white;
+  border: 2px solid #1f6feb;
+  border-radius: 8px;
+}
+.details h2 {
+  margin: 8px 0;
+}
+.details-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
