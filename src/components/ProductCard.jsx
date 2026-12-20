@@ -1,7 +1,8 @@
+import { Link } from 'react-router'
 import { useCart } from '../context/CartContext.js'
 import { formatPrice } from '../utils/format.js'
 
-function ProductCard({ product, onSelect }) {
+function ProductCard({ product }) {
   const { getQuantity, addToCart } = useCart()
   const inCart = getQuantity(product.id)
   const available = product.stock - inCart
@@ -14,13 +15,9 @@ function ProductCard({ product, onSelect }) {
     <article className="card">
       <span className="card-category">{product.category}</span>
       <h2>
-        <button
-          type="button"
-          className="title-link"
-          onClick={() => onSelect(product.id)}
-        >
+        <Link to={`/products/${product.id}`} className="title-link">
           {product.title}
-        </button>
+        </Link>
       </h2>
       <p className="card-price">
         {formatPrice(product.price)}

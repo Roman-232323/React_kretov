@@ -255,6 +255,7 @@ textarea {
   color: inherit;
   font: inherit;
   text-align: left;
+  text-decoration: none;
 }
 .title-link:hover {
   color: #1f6feb;
@@ -275,4 +276,39 @@ textarea {
   position: absolute;
   top: 12px;
   right: 12px;
+}
+.brand {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  gap: 24px;
+}
+.nav a {
+  color: white;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.nav a:hover {
+  opacity: 1;
+}
+.nav a.active {
+  opacity: 1;
+  font-weight: bold;
+  border-bottom: 2px solid white;
+}
+.narrow {
+  max-width: 560px;
+}
+.order-items {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+.order-items td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #eaeef2;
 }
