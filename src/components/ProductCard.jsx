@@ -1,6 +1,9 @@
+import { useCart } from '../context/CartContext.js'
 import { formatPrice } from '../utils/format.js'
 
-function ProductCard({ product, inCart, onAdd, onSelect }) {
+function ProductCard({ product, onSelect }) {
+  const { getQuantity, addToCart } = useCart()
+  const inCart = getQuantity(product.id)
   const available = product.stock - inCart
 
   const discount = product.oldPrice
@@ -36,8 +39,8 @@ function ProductCard({ product, inCart, onAdd, onSelect }) {
       )}
       <button
         type="button"
-        disabled={available === 0}
-        onClick={() => onAdd(product.id)}
+        disabled={available <= 0}
+        onClick={() => addToCart(product.id)}
       >
         В корзину
       </button>
