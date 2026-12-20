@@ -8,6 +8,7 @@ import Footer from './components/Footer.jsx'
 import { products } from './data/products.js'
 import { filterProducts, sortProducts } from './utils/catalog.js'
 import { formatPrice } from './utils/format.js'
+import { calculateDiscount } from './utils/promo.js'
 import './App.css'
 
 const initialFilters = {
@@ -95,6 +96,7 @@ function App() {
   }
 
   function placeOrder(customer) {
+    const discount = calculateDiscount(cartTotal, customer.promo)
     const order = {
       number: Date.now() % 100000,
       customer,
@@ -104,7 +106,8 @@ function App() {
         price: line.product.price,
         quantity: line.quantity,
       })),
-      total: cartTotal,
+      discount,
+      total: cartTotal - discount,
     }
     console.log('Новый заказ:', order)
     setLastOrder(order)

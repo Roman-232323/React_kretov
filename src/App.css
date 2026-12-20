@@ -235,3 +235,8 @@ textarea {
   color: #1a7f37;
   font-size: 14px;
 }
+.promo-discount {
+  margin: 0 0 8px;
+  color: #1a7f37;
+  font-weight: bold;
+}

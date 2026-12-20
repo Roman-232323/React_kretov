@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { formatPrice } from '../utils/format.js'
+import { isPromoValid, calculateDiscount } from '../utils/promo.js'
 
 const initialForm = {
   name: '',
@@ -8,6 +9,7 @@ const initialForm = {
   delivery: 'pickup',
   address: '',
   comment: '',
+  promo: '',
   agree: false,
 }
 
@@ -25,6 +27,9 @@ function validate(form) {
   if (form.delivery === 'courier' && form.address.trim() === '') {
     errors.address = 'Укажите адрес доставки'
   }
+  if (form.promo.trim() !== '' && !isPromoValid(form.promo)) {
+    errors.promo = 'Неверный промокод'
+  }
   if (!form.agree) {
     errors.agree = 'Нужно согласие на обработку персональных данных'
   }
@@ -37,6 +42,9 @@ function CheckoutForm({ total, onSubmit, onCancel }) {
 
   const errors = validate(form)
   const hasErrors = Object.keys(errors).length > 0
+
+  const discount = calculateDiscount(total, form.promo)
+  const finalTotal = total - discount
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target
@@ -113,6 +121,16 @@ function CheckoutForm({ total, onSubmit, onCancel }) {
         </>
       )}
       <label>
+        Промокод
+        <input
+          name="promo"
+          placeholder="Например, STUDENT10"
+          value={form.promo}
+          onChange={handleChange}
+        />
+      </label>
+      {showError('promo')}
+      <label>
         Комментарий к заказу
         <textarea name="comment" rows={3} value={form.comment} onChange={handleChange} />
       </label>
@@ -126,7 +144,10 @@ function CheckoutForm({ total, onSubmit, onCancel }) {
         Согласен на обработку персональных данных *
       </label>
       {showError('agree')}
-      <p className="cart-total">К оплате: {formatPrice(total)}</p>
+      {discount > 0 && (
+        <p className="promo-discount">Скидка: {formatPrice(discount)}</p>
+      )}
+      <p className="cart-total">К оплате: {formatPrice(finalTotal)}</p>
       <div className="cart-actions">
         <button type="submit" disabled={submitted && hasErrors}>
           Подтвердить заказ
