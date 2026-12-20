@@ -220,3 +220,8 @@ textarea {
   border: 1px solid #1a7f37;
   border-radius: 8px;
 }
+.cart-qty-input {
+  width: 52px;
+  padding: 2px 4px;
+  text-align: center;
+}

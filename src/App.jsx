@@ -70,6 +70,21 @@ function App() {
     )
   }
 
+  function setQuantity(productId, rawValue) {
+    const product = products.find((p) => p.id === productId)
+    if (!product) return
+    const parsed = Number.parseInt(rawValue, 10)
+    const safeQty = Number.isNaN(parsed)
+      ? 1
+      : Math.min(Math.max(parsed, 1), product.stock)
+
+    setCartItems((prev) =>
+      prev.map((item) =>
+        item.productId === productId ? { ...item, quantity: safeQty } : item,
+      ),
+    )
+  }
+
   function removeFromCart(productId) {
     setCartItems((prev) => prev.filter((item) => item.productId !== productId))
   }
@@ -138,6 +153,7 @@ function App() {
               lines={cartLines}
               total={cartTotal}
               onChangeQuantity={changeQuantity}
+              onSetQuantity={setQuantity}
               onRemove={removeFromCart}
               onClear={clearCart}
               onCheckout={() => setIsCheckout(true)}
