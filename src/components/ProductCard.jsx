@@ -13,6 +13,7 @@ function ProductCard({ product }) {
 
   return (
     <article className="card">
+      <img className="card-image" src={product.image ?? '/no-image.svg'} alt="" />
       <span className="card-category">{product.category}</span>
       <h2>
         <Link to={`/products/${product.id}`} className="title-link">

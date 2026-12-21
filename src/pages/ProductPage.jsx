@@ -51,6 +51,7 @@ function ProductPage() {
   return (
     <section className="details">
       <Link to="/">← Каталог</Link>
+      <img className="product-image" src={product.image ?? '/no-image.svg'} alt={product.title} />
       <p className="card-category">{product.category}</p>
       <h2>{product.title}</h2>
       <p>{product.description}</p>
