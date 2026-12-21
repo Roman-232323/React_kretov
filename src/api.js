@@ -1,14 +1,37 @@
-const API_URL = 'http://localhost:3001'
+const API_URL = import.meta.env.VITE_API_URL ?? ''
+const UNAVAILABLE = 'Сервер недоступен. Проверьте, что запущен Django: python manage.py runserver'
 
-async function request(path, options) {
+function errorMessage(data) {
+  if (typeof data.detail === 'string') {
+    return data.detail
+  }
+  return Object.entries(data)
+    .map(([field, messages]) => `${field}: ${[].concat(messages).join(' ')}`)
+    .join('; ')
+}
+
+async function request(path, { method = 'GET', body } = {}) {
   let response
   try {
-    response = await fetch(API_URL + path, options)
+    response = await fetch(API_URL + path, {
+      method,
+      headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
   } catch {
-    throw new Error('Сервер недоступен. Проверьте, что запущен npm run api')
+    throw new Error(UNAVAILABLE)
+  }
+  if (response.status === 502) {
+    throw new Error(UNAVAILABLE)
   }
   if (!response.ok) {
-    const error = new Error(`Сервер ответил ошибкой ${response.status}`)
+    let message = `Сервер ответил ошибкой ${response.status}`
+    try {
+      message = errorMessage(await response.json()) || message
+    } catch {
+      // тело ответа не JSON — оставляем общее сообщение
+    }
+    const error = new Error(message)
     error.status = response.status
     throw error
   }
@@ -16,21 +39,17 @@ async function request(path, options) {
 }
 
 export function fetchProducts() {
-  return request('/products')
+  return request('/api/catalog/products/')
 }
 
 export function fetchProduct(id) {
-  return request(`/products/${id}`)
+  return request(`/api/catalog/products/${id}/`)
 }
 
 export function createOrder(order) {
-  return request('/orders', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(order),
-  })
+  return request('/api/orders/', { method: 'POST', body: order })
 }
 
 export function fetchOrder(id) {
-  return request(`/orders/${id}`)
+  return request(`/api/orders/${id}/`)
 }
