@@ -287,3 +287,13 @@ textarea {
   padding: 8px 4px;
   border-bottom: 1px solid #eaeef2;
 }
+.nav {
+  align-items: center;
+}
+.nav-user {
+  opacity: 0.8;
+}
+.nav-logout {
+  padding: 4px 10px;
+  background: rgb(255 255 255 / 20%);
+}
