@@ -19,18 +19,19 @@ function CheckoutPage() {
     setIsSubmitting(true)
     setSubmitError(null)
     const discount = calculateDiscount(total, customer.promo)
+    const promoNote = discount > 0 ? `Промокод: ${customer.promo.trim().toUpperCase()}` : ''
+    const comment = [customer.comment.trim(), promoNote].filter(Boolean).join('. ')
+
     try {
       const order = await createOrder({
-        customer,
+        full_name: customer.name,
+        phone: customer.phone,
+        address: customer.delivery === 'courier' ? customer.address : 'Самовывоз',
+        comment,
         items: lines.map((line) => ({
-          productId: line.productId,
-          title: line.product.title,
-          price: line.product.price,
+          product_id: line.productId,
           quantity: line.quantity,
         })),
-        discount,
-        total: total - discount,
-        createdAt: new Date().toISOString(),
       })
       setPlacedOrderId(order.id)
       clearCart()
@@ -41,7 +42,7 @@ function CheckoutPage() {
   }
 
   if (placedOrderId !== null) {
-    return <Navigate to={`/orders/${placedOrderId}`} replace />
+    return <Navigate to={`/orders/${placedOrderId}`} replace state={{ justPlaced: true }} />
   }
 
   if (status !== 'success') {

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { fetchOrder } from '../api.js'
 import { formatPrice } from '../utils/format.js'
 
+const dateFormat = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeStyle: 'short' })
+
 function OrderPage() {
   const { orderId } = useParams()
+  const location = useLocation()
   const [result, setResult] = useState({ orderId: null, order: null, error: null })
 
   useEffect(() => {
@@ -33,7 +36,7 @@ function OrderPage() {
     return (
       <section className="details narrow">
         <h2>{result.error.status === 404 ? 'Заказ не найден' : 'Ошибка загрузки'}</h2>
-        <Link to="/">← Вернуться в каталог</Link>
+        <Link to="/orders">← Мои заказы</Link>
       </section>
     )
   }
@@ -42,13 +45,20 @@ function OrderPage() {
 
   return (
     <section className="details narrow">
-      <p className="success">
-        Спасибо, {order.customer.name}! Заказ №{order.id} оформлен.
+      {location.state?.justPlaced && (
+        <p className="success">Спасибо, {order.full_name}! Заказ оформлен.</p>
+      )}
+      <h2>Заказ №{order.id}</h2>
+      <p>
+        {dateFormat.format(new Date(order.created_at))} · <b>{order.status_display}</b>
+      </p>
+      <p>
+        {order.full_name}, {order.phone}, {order.address}
       </p>
       <table className="order-items">
         <tbody>
           {order.items.map((item) => (
-            <tr key={item.productId}>
+            <tr key={item.product_id}>
               <td>{item.title}</td>
               <td>{item.quantity} шт.</td>
               <td>{formatPrice(item.price * item.quantity)}</td>
@@ -56,11 +66,8 @@ function OrderPage() {
           ))}
         </tbody>
       </table>
-      {order.discount > 0 && (
-        <p className="promo-discount">Скидка по промокоду: −{formatPrice(order.discount)}</p>
-      )}
-      <p className="cart-total">Итого: {formatPrice(order.total)}</p>
-      <Link to="/">← Продолжить покупки</Link>
+      <p className="cart-total">Итого: {formatPrice(order.total_price)}</p>
+      <Link to="/orders">← Мои заказы</Link>
     </section>
   )
 }

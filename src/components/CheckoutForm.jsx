@@ -5,7 +5,6 @@ import { isPromoValid, calculateDiscount } from '../utils/promo.js'
 const initialForm = {
   name: '',
   phone: '',
-  email: '',
   delivery: 'pickup',
   address: '',
   comment: '',
@@ -20,9 +19,6 @@ function validate(form) {
   }
   if (form.phone.replace(/\D/g, '').length !== 11) {
     errors.phone = 'Номер телефона должен содержать 11 цифр'
-  }
-  if (form.email !== '' && !form.email.includes('@')) {
-    errors.email = 'Некорректный адрес почты'
   }
   if (form.delivery === 'courier' && form.address.trim() === '') {
     errors.address = 'Укажите адрес доставки'
@@ -83,11 +79,6 @@ function CheckoutForm({ total, isSubmitting, submitError, onSubmit, onCancel }) 
         />
       </label>
       {showError('phone')}
-      <label>
-        Электронная почта
-        <input name="email" type="email" value={form.email} onChange={handleChange} />
-      </label>
-      {showError('email')}
       <fieldset>
         <legend>Способ получения</legend>
         <label className="inline">
